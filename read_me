@@ -1,0 +1,37 @@
+# GPCR-Dynascape: Conformational Free Energy Landscape 🧬
+
+> **A computational pipeline integrating Machine Learning (Python) and advanced Data Visualization (R) to analyze G-Protein Coupled Receptor (GPCR) dynamics.**
+
+This mini-project demonstrates a complete workflow for simulating, clustering, and visualizing the metastable states of a GPCR. It bridges the gap between structural biology, dimensionality reduction, and publication-quality thermodynamic rendering.
+
+## 📸 Free Energy Landscape Visualization
+
+<p align="center">
+  <img src="app/gpcr_landscape_high_res.png" alt="GPCR Free Energy Landscape" width="700">
+  <br>
+  <em>Density map representing the conformational free energy landscape. Generated via PCA projection and K-Means clustering.</em>
+</p>
+
+## ⚙️ The Pipeline
+
+The workflow is divided into two distinct phases, utilizing the strengths of both Python and R ecosystems:
+
+### 1. Conformational Sampling & Machine Learning (`gpcr_dynamics.py`)
+* **Simulation:** Generates an ensemble of conformations simulating the biological "breathing" of a GPCR receptor across three theoretical states (Inactive, Intermediate, Active).
+* **Dimensionality Reduction:** Utilizes Principal Component Analysis (PCA) to project high-dimensional coordinate data onto a 2D plane (PC1 vs PC2).
+* **Clustering:** Applies the **K-Means algorithm** (`scikit-learn`) to classify the conformational ensemble into distinct metastable states.
+
+### 2. Thermodynamic Rendering (`plot_landscape.R`)
+* **Density Estimation:** Calculates 2D kernel density estimations to represent mathematical probability, which correlates to the Gibbs free energy $\Delta G$.
+* **Visualization:** Renders a publication-ready contour plot using `ggplot2` and the accessible `viridis` (Magma) color palette, highlighting energy wells (stable conformations) and barriers.
+
+## 🛠 Tech Stack
+* **Python 3.10+**: `numpy`, `pandas`, `scikit-learn`
+* **R 4.0+**: `ggplot2`, `viridis`
+
+##  How to Run
+1. Run the Python ML script to generate the dataset:
+   ```bash
+   python gpcr_dynamics.py
+##  How to Run 
+2. Execute the R script plot_landscape.R in RStudio to render and export the high-resolution landscape plot.
